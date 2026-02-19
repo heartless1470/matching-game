@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matching Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Memory Matching Game</h1>
+            <div class="mode-selector">
+                <button id="modeBtn" class="mode-btn active" data-mode="levels">Levels Mode</button>
+                <button id="endlessBtn" class="mode-btn" data-mode="endless">Endless Mode</button>
+            </div>
+        </div>
+
+        <!-- Levels Mode UI -->
+        <div id="levelsMode" class="game-mode active">
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">Level:</span>
+                    <span id="currentLevel" class="value">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Moves:</span>
+                    <span id="moveCount" class="value">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Matched:</span>
+                    <span id="matchedCount" class="value">0</span>
+                </div>
+            </div>
+
+            <div id="gameBoard" class="game-board">
+                <!-- Cards will be generated here -->
+            </div>
+
+            <div id="levelCompleteModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Level Complete!</h2>
+                    <p>Great job! You completed level <span id="completedLevel"></span> in <span id="completedMoves"></span> moves.</p>
+                    <div class="modal-buttons">
+                        <button id="nextLevelBtn" class="btn btn-primary">Next Level</button>
+                        <button id="retryLevelBtn" class="btn btn-secondary">Retry Level</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gameOverModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Congratulations!</h2>
+                    <p>You completed all 10 levels! Try the Endless Mode for more challenge.</p>
+                    <div class="modal-buttons">
+                        <button id="restartGameBtn" class="btn btn-primary">Restart Levels</button>
+                        <button id="tryEndlessBtn" class="btn btn-secondary">Try Endless Mode</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Endless Mode UI -->
+        <div id="endlessMode" class="game-mode hidden">
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">Score:</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Time:</span>
+                    <span id="time" class="value">60</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Cards:</span>
+                    <span id="cardCount" class="value">6</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Moves:</span>
+                    <span id="endlessMoves" class="value">0</span>
+                </div>
+            </div>
+
+            <div class="endless-controls">
+                <button id="startEndlessBtn" class="btn btn-primary">Start Game</button>
+                <button id="pauseEndlessBtn" class="btn btn-secondary" style="display: none;">Pause</button>
+            </div>
+
+            <div id="gameBoard2" class="game-board hidden">
+                <!-- Cards will be generated here -->
+            </div>
+
+            <div id="pauseEndlessModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Game Paused</h2>
+                    <p>Time remaining: <span id="pausedTime"></span> seconds</p>
+                    <div class="modal-buttons">
+                        <button id="resumeEndlessBtn" class="btn btn-primary">Resume</button>
+                        <button id="quitEndlessBtn" class="btn btn-secondary">Quit</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gameOverEndlessModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Game Over!</h2>
+                    <p>Final Score: <span id="finalScore"></span></p>
+                    <p>You matched <span id="matchedPairs"></span> pairs before time ran out.</p>
+                    <div class="modal-buttons">
+                        <button id="retryEndlessBtn" class="btn btn-primary">Retry</button>
+                        <button id="goToLevelsBtn" class="btn btn-secondary">Back to Levels</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
